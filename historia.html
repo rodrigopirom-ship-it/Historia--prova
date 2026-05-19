@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>História – O Povo Hebreu | 5º Ano</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      padding: 24px 16px;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #f5c518;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      letter-spacing: 1px;
+    }
+
+    header p {
+      color: #ccc;
+      margin-top: 6px;
+      font-size: 1rem;
+    }
+
+    .star-of-david {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+      padding: 28px;
+      margin-bottom: 28px;
+      max-width: 860px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: #0f3460;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f5c518;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card h2 .badge {
+      background: #f5c518;
+      color: #1a1a2e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Verdadeiro / Falso ── */
+    .vf-list { list-style: none; }
+    .vf-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #f8f9fa;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .vf-list li label { display: flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+    .vf-list li span { flex: 1; }
+
+    /* ── Múltipla escolha ── */
+    .mc-list { list-style: none; }
+    .mc-list li {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .mc-list li p { font-weight: 600; margin-bottom: 8px; color: #222; }
+    .mc-option { display: flex; align-items: center; gap: 8px; padding: 5px 0; cursor: pointer; }
+    .mc-option input { accent-color: #0f3460; }
+
+    /* ── Matching / dropdown ── */
+    .match-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .match-row span { flex: 1; min-width: 160px; font-weight: 600; color: #0f3460; }
+    .match-row select {
+      flex: 1;
+      min-width: 180px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+    }
+
+    /* ── Complete a frase ── */
+    .fill-item {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .fill-item input[type="text"] {
+      border: none;
+      border-bottom: 2px solid #0f3460;
+      background: transparent;
+      width: 140px;
+      font-size: 0.95rem;
+      padding: 2px 4px;
+      outline: none;
+      text-align: center;
+    }
+
+    /* ── Ordenar ── */
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    .order-item input[type="number"] {
+      width: 54px;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    /* ── Botões ── */
+    .btn-row { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+
+    .btn-check {
+      background: #0f3460;
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-check:hover { background: #1a4a80; }
+
+    .btn-reset {
+      background: #e9ecef;
+      color: #333;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-reset:hover { background: #dee2e6; }
+
+    /* ── Feedback ── */
+    .score-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: none;
+    }
+
+    .correct   { background: #d4edda; color: #155724; }
+    .wrong     { background: #f8d7da; color: #721c24; }
+    .partial   { background: #fff3cd; color: #856404; }
+
+    .item-correct { background: #d4edda !important; }
+    .item-wrong   { background: #f8d7da !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="star-of-david">✡️</span>
+  <h1>O Povo Hebreu</h1>
+  <p>História · 5º Ano &nbsp;|&nbsp; Atividades Interativas</p>
+</header>
+
+<!-- ══════════════════════════════════════════════
+     ATIVIDADE 1 — Verdadeiro ou Falso
+════════════════════════════════════════════════ -->
+<div class="card" id="card1">
+  <h2><span class="badge">Atividade 1</span> Verdadeiro ou Falso — Origem e Terra Prometida</h2>
+  <ul class="vf-list" id="vf1">
+    <li>
+      <span>1. Os hebreus eram um povo nômade que migrou da região da Mesopotâmia.</span>
+      <label><input type="checkbox" name="vf1_1"> Verdadeiro</label>
+    </li>
+    <li>
+      <span>2. Abraão é considerado o pai do povo hebreu e teria recebido a promessa de uma terra de Deus.</span>
+      <label><input type="checkbox" name="vf1_2"> Verdadeiro</label>
+    </li>
+    <li>
+      <span>3. Os hebreus acreditavam em muitos deuses, prática chamada politeísmo.</span>
+      <label><input type="checkbox" name="vf1_3"> Verdadeiro</label>
+    </li>
+    <li>
+      <span>4. A Terra Prometida corresponde, aproximadamente, à região de Canaã (atual Israel e Palestina).</span>
+      <label><input type="checkbox" name="vf1_4"> Verdadeiro</label>
+    </li>
+    <li>
+      <span>5. Moisés liderou o êxodo do povo hebreu do Egito para a Terra Prometida.</span>
+      <label><input type="checkbox" name="vf1_5"> Verdadeiro</label>
+    </li>
+    <li>
+      <span>6. Os hebreus foram escravizados pelos egípcios por apenas alguns anos.</span>
+      <label><input type="checkbox" name="vf1_6"> Verdadeiro</label>
+    </li>
+    <li>
+      <span>7. Jacó (Israel) foi avô de José e bisavô das 12 tribos.</span>
+      <label><input type="checkbox" name="vf1_7"> Verdadeiro</label>
+    </li>
+    <li>
+      <span>8. A Bíblia hebraica, chamada Torá, é o livro sagrado do povo hebreu.</span>
+      <label><input type="checkbox" name="vf1_8"> Verdadeiro</label>
+    </li>
+  </ul>
+  <div class="btn-row">
+    <button class="btn-check" onclick="checkVF1()">Verificar respostas</button>
+    <button class="btn-reset" onclick="resetVF1()">Reiniciar</button>
+  </div>
+  <div class="score-box" id="score1"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ATIVIDADE 2 — Complete com a palavra correta
+════════════════════════════════════════════════ -->
+<div class="card" id="card2">
+  <h2><span class="badge">Atividade 2</span> Complete as frases — Cultura e Religião</h2>
+  <p style="margin-bottom:14px; font-size:0.9rem; color:#555;">
+    Palavras: <strong>monoteísta &nbsp;|&nbsp; Sábado &nbsp;|&nbsp; aliança &nbsp;|&nbsp; hebraico &nbsp;|&nbsp; Torá &nbsp;|&nbsp; Dez Mandamentos</strong>
+  </p>
+
+  <div class="fill-item">
+    1. A religião hebraica é chamada de <strong>judaísmo</strong> e é
+    <input type="text" id="f1" placeholder="..."> — adoravam apenas um Deus.
+  </div>
+  <div class="fill-item">
+    2. O livro sagrado dos hebreus é a <input type="text" id="f2" placeholder="...">, composto pelos cinco livros de Moisés.
+  </div>
+  <div class="fill-item">
+    3. As leis recebidas por Moisés no Monte Sinai ficaram conhecidas como os
+    <input type="text" id="f3" placeholder="...">.
+  </div>
+  <div class="fill-item">
+    4. O idioma do povo hebreu era o <input type="text" id="f4" placeholder="...">.
+  </div>
+  <div class="fill-item">
+    5. O dia sagrado de descanso para os judeus é o <input type="text" id="f5" placeholder="...">.
+  </div>
+  <div class="fill-item">
+    6. A relação entre Deus e o povo hebreu é chamada de <input type="text" id="f6" placeholder="...">.
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-check" onclick="checkFill()">Verificar respostas</button>
+    <button class="btn-reset" onclick="resetFill()">Reiniciar</button>
+  </div>
+  <div class="score-box" id="score2"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ATIVIDADE 3 — Matching: Reis e conquistas
+════════════════════════════════════════════════ -->
+<div class="card" id="card3">
+  <h2><span class="badge">Atividade 3</span> Relacione — Os Três Grandes Reis</h2>
+
+  <div class="match-row">
+    <span>Saul</span>
+    <select id="m1">
+      <option value="">Selecione...</option>
+      <option value="a">Construiu o Templo de Jerusalém e ficou famoso pela sabedoria.</option>
+      <option value="b">Primeiro rei de Israel, ungido pelo profeta Samuel.</option>
+      <option value="c">Unificou as tribos, conquistou Jerusalém e foi chamado de "rei segundo o coração de Deus".</option>
+      <option value="d">Dividiu o reino em dois após sua morte.</option>
+    </select>
+  </div>
+
+  <div class="match-row">
+    <span>Davi</span>
+    <select id="m2">
+      <option value="">Selecione...</option>
+      <option value="a">Construiu o Templo de Jerusalém e ficou famoso pela sabedoria.</option>
+      <option value="b">Primeiro rei de Israel, ungido pelo profeta Samuel.</option>
+      <option value="c">Unificou as tribos, conquistou Jerusalém e foi chamado de "rei segundo o coração de Deus".</option>
+      <option value="d">Dividiu o reino em dois após sua morte.</option>
+    </select>
+  </div>
+
+  <div class="match-row">
+    <span>Salomão</span>
+    <select id="m3">
+      <option value="">Selecione...</option>
+      <option value="a">Construiu o Templo de Jerusalém e ficou famoso pela sabedoria.</option>
+      <option value="b">Primeiro rei de Israel, ungido pelo profeta Samuel.</option>
+      <option value="c">Unificou as tribos, conquistou Jerusalém e foi chamado de "rei segundo o coração de Deus".</option>
+      <option value="d">Dividiu o reino em dois após sua morte.</option>
+    </select>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-check" onclick="checkMatch()">Verificar respostas</button>
+    <button class="btn-reset" onclick="resetMatch()">Reiniciar</button>
+  </div>
+  <div class="score-box" id="score3"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ATIVIDADE 4 — Múltipla escolha
+════════════════════════════════════════════════ -->
+<div class="card" id="card4">
+  <h2><span class="badge">Atividade 4</span> Múltipla Escolha — As 12 Tribos e os Reinos</h2>
+  <ul class="mc-list">
+
+    <li>
+      <p>1. As 12 tribos de Israel recebem esse nome por serem descendentes dos filhos de:</p>
+      <label class="mc-option"><input type="radio" name="q1" value="a"> Abraão</label>
+      <label class="mc-option"><input type="radio" name="q1" value="b"> Moisés</label>
+      <label class="mc-option"><input type="radio" name="q1" value="c"> Jacó (Israel)</label>
+      <label class="mc-option"><input type="radio" name="q1" value="d"> Davi</label>
+    </li>
+
+    <li>
+      <p>2. Após a morte de Salomão, o reino de Israel se dividiu em:</p>
+      <label class="mc-option"><input type="radio" name="q2" value="a"> Reino do Norte (Israel) e Reino do Sul (Judá)</label>
+      <label class="mc-option"><input type="radio" name="q2" value="b"> Reino de Canaã e Reino do Egito</label>
+      <label class="mc-option"><input type="radio" name="q2" value="c"> Reino de Babilônia e Reino de Assíria</label>
+      <label class="mc-option"><input type="radio" name="q2" value="d"> Reino de Salomão e Reino de Moisés</label>
+    </li>
+
+    <li>
+      <p>3. Quantas tribos formavam o Reino do Norte (Israel)?</p>
+      <label class="mc-option"><input type="radio" name="q3" value="a"> 2 tribos</label>
+      <label class="mc-option"><input type="radio" name="q3" value="b"> 5 tribos</label>
+      <label class="mc-option"><input type="radio" name="q3" value="c"> 10 tribos</label>
+      <label class="mc-option"><input type="radio" name="q3" value="d"> 12 tribos</label>
+    </li>
+
+    <li>
+      <p>4. Qual povo conquistou o Reino do Norte (Israel) em 722 a.C.?</p>
+      <label class="mc-option"><input type="radio" name="q4" value="a"> Egípcios</label>
+      <label class="mc-option"><input type="radio" name="q4" value="b"> Romanos</label>
+      <label class="mc-option"><input type="radio" name="q4" value="c"> Persas</label>
+      <label class="mc-option"><input type="radio" name="q4" value="d"> Assírios</label>
+    </li>
+
+    <li>
+      <p>5. A conquista de Jerusalém e a destruição do Templo em 586 a.C. foi realizada pelos:</p>
+      <label class="mc-option"><input type="radio" name="q5" value="a"> Gregos</label>
+      <label class="mc-option"><input type="radio" name="q5" value="b"> Babilônios</label>
+      <label class="mc-option"><input type="radio" name="q5" value="c"> Persas</label>
+      <label class="mc-option"><input type="radio" name="q5" value="d"> Assírios</label>
+    </li>
+
+    <li>
+      <p>6. O período em que os hebreus foram levados como prisioneiros para a Babilônia é chamado de:</p>
+      <label class="mc-option"><input type="radio" name="q6" value="a"> Êxodo</label>
+      <label class="mc-option"><input type="radio" name="q6" value="b"> Holocausto</label>
+      <label class="mc-option"><input type="radio" name="q6" value="c"> Cativeiro Babilônico</label>
+      <label class="mc-option"><input type="radio" name="q6" value="d"> Diáspora Egípcia</label>
+    </li>
+
+  </ul>
+  <div class="btn-row">
+    <button class="btn-check" onclick="checkMC()">Verificar respostas</button>
+    <button class="btn-reset" onclick="resetMC()">Reiniciar</button>
+  </div>
+  <div class="score-box" id="score4"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ATIVIDADE 5 — Ordene a linha do tempo
+════════════════════════════════════════════════ -->
+<div class="card" id="card5">
+  <h2><span class="badge">Atividade 5</span> Ordene a Linha do Tempo</h2>
+  <p style="margin-bottom:14px; font-size:0.9rem; color:#555;">
+    Numere de <strong>1</strong> (mais antigo) a <strong>7</strong> (mais recente) cada evento.
+  </p>
+
+  <div class="order-item">
+    <input type="number" id="o1" min="1" max="7" placeholder="#">
+    <span>Reinado de Salomão e construção do Templo de Jerusalém.</span>
+  </div>
+  <div class="order-item">
+    <input type="number" id="o2" min="1" max="7" placeholder="#">
+    <span>Êxodo: Moisés lidera o povo hebreu para fora do Egito.</span>
+  </div>
+  <div class="order-item">
+    <input type="number" id="o3" min="1" max="7" placeholder="#">
+    <span>Conquista do Reino do Norte pelos assírios (722 a.C.).</span>
+  </div>
+  <div class="order-item">
+    <input type="number" id="o4" min="1" max="7" placeholder="#">
+    <span>Abraão migra da Mesopotâmia — início da história hebraica.</span>
+  </div>
+  <div class="order-item">
+    <input type="number" id="o5" min="1" max="7" placeholder="#">
+    <span>Saul é ungido primeiro rei de Israel.</span>
+  </div>
+  <div class="order-item">
+    <input type="number" id="o6" min="1" max="7" placeholder="#">
+    <span>Divisão do reino em Israel (Norte) e Judá (Sul).</span>
+  </div>
+  <div class="order-item">
+    <input type="number" id="o7" min="1" max="7" placeholder="#">
+    <span>Cativeiro Babilônico — destruição do Templo por Nabucodonosor (586 a.C.).</span>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-check" onclick="checkOrder()">Verificar respostas</button>
+    <button class="btn-reset" onclick="resetOrder()">Reiniciar</button>
+  </div>
+  <div class="score-box" id="score5"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ATIVIDADE 6 — Dominações e Dispersão
+════════════════════════════════════════════════ -->
+<div class="card" id="card6">
+  <h2><span class="badge">Atividade 6</span> Dominações e Dispersão — Múltipla Escolha</h2>
+  <ul class="mc-list">
+
+    <li>
+      <p>1. Após o Cativeiro Babilônico, qual povo permitiu que os hebreus voltassem à sua terra?</p>
+      <label class="mc-option"><input type="radio" name="q7" value="a"> Gregos</label>
+      <label class="mc-option"><input type="radio" name="q7" value="b"> Romanos</label>
+      <label class="mc-option"><input type="radio" name="q7" value="c"> Persas (Ciro, o Grande)</label>
+      <label class="mc-option"><input type="radio" name="q7" value="d"> Assírios</label>
+    </li>
+
+    <li>
+      <p>2. A dispersão do povo judeu pelo mundo, após a destruição do Segundo Templo pelos romanos (70 d.C.), é chamada de:</p>
+      <label class="mc-option"><input type="radio" name="q8" value="a"> Êxodo</label>
+      <label class="mc-option"><input type="radio" name="q8" value="b"> Diáspora</label>
+      <label class="mc-option"><input type="radio" name="q8" value="c"> Cativeiro</label>
+      <label class="mc-option"><input type="radio" name="q8" value="d"> Migração</label>
+    </li>
+
+    <li>
+      <p>3. Qual imperador romano destruiu Jerusalém em 70 d.C., causando a grande dispersão judaica?</p>
+      <label class="mc-option"><input type="radio" name="q9" value="a"> Júlio César</label>
+      <label class="mc-option"><input type="radio" name="q9" value="b"> Augusto</label>
+      <label class="mc-option"><input type="radio" name="q9" value="c"> Tito</label>
+      <label class="mc-option"><input type="radio" name="q9" value="d"> Nero</label>
+    </li>
+
+    <li>
+      <p>4. Alexandre Magno dominou a região de Israel e levou a cultura grega ao povo. Esse processo é chamado de:</p>
+      <label class="mc-option"><input type="radio" name="q10" value="a"> Romanização</label>
+      <label class="mc-option"><input type="radio" name="q10" value="b"> Helenização</label>
+      <label class="mc-option"><input type="radio" name="q10" value="c"> Judaização</label>
+      <label class="mc-option"><input type="radio" name="q10" value="d"> Babilonização</label>
+    </li>
+
+  </ul>
+  <div class="btn-row">
+    <button class="btn-check" onclick="checkMC2()">Verificar respostas</button>
+    <button class="btn-reset" onclick="resetMC2()">Reiniciar</button>
+  </div>
+  <div class="score-box" id="score6"></div>
+</div>
+
+<script>
+  /* ══════════ ATIVIDADE 1 — Verdadeiro / Falso ══════════ */
+  // true = afirmação é VERDADEIRA e deve ter checkbox marcado
+  const vfAnswers = [true, true, false, true, true, false, false, true];
+
+  function checkVF1() {
+    const items = document.querySelectorAll('#vf1 li');
+    let correct = 0;
+    items.forEach((li, i) => {
+      const cb = li.querySelector('input[type="checkbox"]');
+      const isChecked = cb.checked;
+      const isCorrect = (isChecked === vfAnswers[i]);
+      li.classList.remove('item-correct', 'item-wrong');
+      li.classList.add(isCorrect ? 'item-correct' : 'item-wrong');
+      if (isCorrect) correct++;
+    });
+    showScore('score1', correct, vfAnswers.length);
+  }
+
+  function resetVF1() {
+    document.querySelectorAll('#vf1 input[type="checkbox"]').forEach(cb => cb.checked = false);
+    document.querySelectorAll('#vf1 li').forEach(li => li.classList.remove('item-correct','item-wrong'));
+    hideScore('score1');
+  }
+
+  /* ══════════ ATIVIDADE 2 — Complete a frase ══════════ */
+  const fillAnswers = {
+    f1: ['monoteísta','monoteista'],
+    f2: ['torá','tora','Torá','Tora'],
+    f3: ['dez mandamentos','Dez Mandamentos'],
+    f4: ['hebraico','Hebraico'],
+    f5: ['sábado','sabado','Sábado','Sabado'],
+    f6: ['aliança','alianca','Aliança','Alianca']
+  };
+
+  function checkFill() {
+    let correct = 0;
+    const total = Object.keys(fillAnswers).length;
+    Object.keys(fillAnswers).forEach(id => {
+      const input = document.getElementById(id);
+      const val = input.value.trim().toLowerCase();
+      const accepted = fillAnswers[id].map(a => a.toLowerCase());
+      const ok = accepted.includes(val);
+      input.style.borderBottomColor = ok ? '#28a745' : '#dc3545';
+      input.style.background = ok ? '#d4edda' : '#f8d7da';
+      if (ok) correct++;
+    });
+    showScore('score2', correct, total);
+  }
+
+  function resetFill() {
+    ['f1','f2','f3','f4','f5','f6'].forEach(id => {
+      const input = document.getElementById(id);
+      input.value = '';
+      input.style.borderBottomColor = '#0f3460';
+      input.style.background = 'transparent';
+    });
+    hideScore('score2');
+  }
+
+  /* ══════════ ATIVIDADE 3 — Matching ══════════ */
+  // Saul=b, Davi=c, Salomão=a
+  const matchAnswers = { m1: 'b', m2: 'c', m3: 'a' };
+
+  function checkMatch() {
+    let correct = 0;
+    Object.keys(matchAnswers).forEach(id => {
+      const sel = document.getElementById(id);
+      const row = sel.closest('.match-row');
+      const ok = sel.value === matchAnswers[id];
+      row.classList.remove('item-correct','item-wrong');
+      row.classList.add(ok ? 'item-correct' : 'item-wrong');
+      if (ok) correct++;
+    });
+    showScore('score3', correct, Object.keys(matchAnswers).length);
+  }
+
+  function resetMatch() {
+    ['m1','m2','m3'].forEach(id => {
+      const sel = document.getElementById(id);
+      sel.value = '';
+      sel.closest('.match-row').classList.remove('item-correct','item-wrong');
+    });
+    hideScore('score3');
+  }
+
+  /* ══════════ ATIVIDADE 4 — Múltipla escolha ══════════ */
+  const mcAnswers = { q1:'c', q2:'a', q3:'c', q4:'d', q5:'b', q6:'c' };
+
+  function checkMC() {
+    let correct = 0;
+    const total = Object.keys(mcAnswers).length;
+    Object.keys(mcAnswers).forEach(name => {
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      const li = document.querySelector(`input[name="${name}"]`).closest('li');
+      li.classList.remove('item-correct','item-wrong');
+      if (selected && selected.value === mcAnswers[name]) {
+        li.classList.add('item-correct');
+        correct++;
+      } else {
+        li.classList.add('item-wrong');
+      }
+    });
+    showScore('score4', correct, total);
+  }
+
+  function resetMC() {
+    ['q1','q2','q3','q4','q5','q6'].forEach(name => {
+      document.querySelectorAll(`input[name="${name}"]`).forEach(r => r.checked = false);
+      document.querySelector(`input[name="${name}"]`).closest('li').classList.remove('item-correct','item-wrong');
+    });
+    hideScore('score4');
+  }
+
+  /* ══════════ ATIVIDADE 5 — Ordenar linha do tempo ══════════ */
+  // Ordem correta: o4=1, o2=2, o5=3, o1=4, o6=5, o3=6, o7=7
+  const orderAnswers = { o1:4, o2:2, o3:6, o4:1, o5:3, o6:5, o7:7 };
+
+  function checkOrder() {
+    let correct = 0;
+    Object.keys(orderAnswers).forEach(id => {
+      const input = document.getElementById(id);
+      const row = input.closest('.order-item');
+      const val = parseInt(input.value);
+      const ok = val === orderAnswers[id];
+      row.classList.remove('item-correct','item-wrong');
+      row.classList.add(ok ? 'item-correct' : 'item-wrong');
+      if (ok) correct++;
+    });
+    showScore('score5', correct, Object.keys(orderAnswers).length);
+  }
+
+  function resetOrder() {
+    ['o1','o2','o3','o4','o5','o6','o7'].forEach(id => {
+      const input = document.getElementById(id);
+      input.value = '';
+      input.closest('.order-item').classList.remove('item-correct','item-wrong');
+    });
+    hideScore('score5');
+  }
+
+  /* ══════════ ATIVIDADE 6 — Dominações ══════════ */
+  const mc2Answers = { q7:'c', q8:'b', q9:'c', q10:'b' };
+
+  function checkMC2() {
+    let correct = 0;
+    const total = Object.keys(mc2Answers).length;
+    Object.keys(mc2Answers).forEach(name => {
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      const li = document.querySelector(`input[name="${name}"]`).closest('li');
+      li.classList.remove('item-correct','item-wrong');
+      if (selected && selected.value === mc2Answers[name]) {
+        li.classList.add('item-correct');
+        correct++;
+      } else {
+        li.classList.add('item-wrong');
+      }
+    });
+    showScore('score6', correct, total);
+  }
+
+  function resetMC2() {
+    ['q7','q8','q9','q10'].forEach(name => {
+      document.querySelectorAll(`input[name="${name}"]`).forEach(r => r.checked = false);
+      document.querySelector(`input[name="${name}"]`).closest('li').classList.remove('item-correct','item-wrong');
+    });
+    hideScore('score6');
+  }
+
+  /* ══════════ Utilitários ══════════ */
+  function showScore(id, correct, total) {
+    const box = document.getElementById(id);
+    const pct = Math.round((correct / total) * 100);
+    box.classList.remove('correct','wrong','partial');
+    if (pct === 100)      box.classList.add('correct');
+    else if (pct >= 50)   box.classList.add('partial');
+    else                  box.classList.add('wrong');
+    box.style.display = 'block';
+    box.textContent = `Você acertou ${correct} de ${total} (${pct}%)`;
+  }
+
+  function hideScore(id) {
+    const box = document.getElementById(id);
+    box.style.display = 'none';
+    box.textContent = '';
+  }
+</script>
+</body>
+</html>
